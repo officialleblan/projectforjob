@@ -1,0 +1,19 @@
+{
+    "name": "library/books-api",
+    "autoload": {
+        "psr-4": {
+            "Library\\BooksApi\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "officialleblan",
+            "email": "daniilchuvak.com@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "firebase/php-jwt": "^7.0",
+        "symfony/var-dumper": "^8.0"
+    }
+}
