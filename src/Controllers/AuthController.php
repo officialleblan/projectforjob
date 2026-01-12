@@ -6,6 +6,7 @@ require_once __DIR__ . "/../Helpers/JWT.php";
 
 use DB;
 use JWT;
+use Src\Controllers\AuthController;
 
 class AuthController {
 
@@ -68,4 +69,6 @@ class AuthController {
         echo json_encode(["token" => JWT::encode($user["id"])]);
     }
 }
+$routes["POST"]["/auth/register"] = [AuthController::class, "register"];
+$routes["POST"]["/auth/login"] = [AuthController::class, "login"];
 ?>

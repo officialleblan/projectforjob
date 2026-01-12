@@ -1,0 +1,66 @@
+[Thu Jan 08 17:56:18.351600 2026] [mpm_winnt:notice] [pid 9092:tid 416] AH00455: Apache/2.4.66 (Win64) PHP/8.5.1 configured -- resuming normal operations
+[Thu Jan 08 17:56:18.351600 2026] [mpm_winnt:notice] [pid 9092:tid 416] AH00456: Server built: Dec  6 2025 07:20:52
+[Thu Jan 08 17:56:18.351600 2026] [core:notice] [pid 9092:tid 416] AH00094: Command line: 'C:\\Apache24\\bin\\httpd.exe -d C:/Apache24'
+[Thu Jan 08 17:56:18.353601 2026] [mpm_winnt:notice] [pid 9092:tid 416] AH00418: Parent: Created child process 15596
+[Thu Jan 08 17:56:18.562934 2026] [mpm_winnt:notice] [pid 15596:tid 448] AH00354: Child: Starting 64 worker threads.
+[Thu Jan 08 18:00:09.229648 2026] [mpm_winnt:notice] [pid 9092:tid 416] AH00422: Parent: Received shutdown signal -- Shutting down the server.
+[Thu Jan 08 18:00:21.402309 2026] [mpm_winnt:notice] [pid 15596:tid 448] AH00364: Child: All worker threads have exited.
+[Thu Jan 08 18:00:21.420958 2026] [mpm_winnt:notice] [pid 9092:tid 416] AH00430: Parent: Child process 15596 exited successfully.
+[Thu Jan 08 18:00:22.177372 2026] [mpm_winnt:notice] [pid 1492:tid 460] AH00455: Apache/2.4.66 (Win64) PHP/8.5.1 configured -- resuming normal operations
+[Thu Jan 08 18:00:22.177372 2026] [mpm_winnt:notice] [pid 1492:tid 460] AH00456: Server built: Dec  6 2025 07:20:52
+[Thu Jan 08 18:00:22.177372 2026] [core:notice] [pid 1492:tid 460] AH00094: Command line: 'C:\\Apache24\\bin\\httpd.exe -d C:/Apache24'
+[Thu Jan 08 18:00:22.179373 2026] [mpm_winnt:notice] [pid 1492:tid 460] AH00418: Parent: Created child process 4380
+[Thu Jan 08 18:00:22.393418 2026] [mpm_winnt:notice] [pid 4380:tid 444] AH00354: Child: Starting 64 worker threads.
+[Thu Jan 08 18:07:29.525266 2026] [php:error] [pid 4380:tid 1216] [client 127.0.0.1:55840] PHP Fatal error:  Uncaught Error: Class "DB" not found in C:\\projectforjob\\public\\index.php:2\nStack trace:\n#0 {main}\n  thrown in C:\\projectforjob\\public\\index.php on line 2, referer: http://localhost/
+[Thu Jan 08 18:09:38.569190 2026] [php:error] [pid 4380:tid 1228] [client 127.0.0.1:56034] PHP Fatal error:  Uncaught PDOException: could not find driver in C:\\projectforjob\\config\\db.php:8\nStack trace:\n#0 C:\\projectforjob\\config\\db.php(8): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)\n#1 C:\\projectforjob\\public\\index.php(5): DB::getConnection()\n#2 {main}\n  thrown in C:\\projectforjob\\config\\db.php on line 8, referer: http://localhost/
+[Thu Jan 08 18:09:48.335433 2026] [php:error] [pid 4380:tid 1216] [client 127.0.0.1:56035] PHP Fatal error:  Uncaught PDOException: could not find driver in C:\\projectforjob\\config\\db.php:8\nStack trace:\n#0 C:\\projectforjob\\config\\db.php(8): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)\n#1 C:\\projectforjob\\public\\index.php(5): DB::getConnection()\n#2 {main}\n  thrown in C:\\projectforjob\\config\\db.php on line 8, referer: http://localhost/
+[Thu Jan 08 18:12:03.376513 2026] [mpm_winnt:notice] [pid 1492:tid 460] AH00422: Parent: Received shutdown signal -- Shutting down the server.
+[Thu Jan 08 18:12:05.394550 2026] [mpm_winnt:notice] [pid 4380:tid 444] AH00364: Child: All worker threads have exited.
+[Thu Jan 08 18:12:05.415242 2026] [mpm_winnt:notice] [pid 1492:tid 460] AH00430: Parent: Child process 4380 exited successfully.
+[Thu Jan 08 18:12:06.303067 2026] [mpm_winnt:notice] [pid 11976:tid 416] AH00455: Apache/2.4.66 (Win64) PHP/8.5.1 configured -- resuming normal operations
+[Thu Jan 08 18:12:06.303067 2026] [mpm_winnt:notice] [pid 11976:tid 416] AH00456: Server built: Dec  6 2025 07:20:52
+[Thu Jan 08 18:12:06.303067 2026] [core:notice] [pid 11976:tid 416] AH00094: Command line: 'C:\\Apache24\\bin\\httpd.exe -d C:/Apache24'
+[Thu Jan 08 18:12:06.306068 2026] [mpm_winnt:notice] [pid 11976:tid 416] AH00418: Parent: Created child process 5068
+[Thu Jan 08 18:12:06.519071 2026] [mpm_winnt:notice] [pid 5068:tid 440] AH00354: Child: Starting 64 worker threads.
+[Thu Jan 08 18:28:30.006583 2026] [php:warn] [pid 5068:tid 1228] [client 127.0.0.1:56985] PHP Warning:  require_once(C:\\projectforjob\\public/../src/Routes/api.php): Failed to open stream: No such file or directory in C:\\projectforjob\\public\\index.php on line 7
+[Thu Jan 08 18:28:30.006583 2026] [php:error] [pid 5068:tid 1228] [client 127.0.0.1:56985] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\\projectforjob\\public/../src/Routes/api.php' (include_path='.;C:\\php\\pear') in C:\\projectforjob\\public\\index.php:7\nStack trace:\n#0 {main}\n  thrown in C:\\projectforjob\\public\\index.php on line 7
+[Fri Jan 09 18:38:36.106038 2026] [mpm_winnt:notice] [pid 11976:tid 416] AH00422: Parent: Received shutdown signal -- Shutting down the server.
+[Fri Jan 09 18:38:38.137683 2026] [mpm_winnt:notice] [pid 5068:tid 440] AH00364: Child: All worker threads have exited.
+[Fri Jan 09 18:38:38.184304 2026] [mpm_winnt:notice] [pid 11976:tid 416] AH00430: Parent: Child process 5068 exited successfully.
+[Fri Jan 09 18:38:55.873660 2026] [mpm_winnt:notice] [pid 3980:tid 404] AH00455: Apache/2.4.66 (Win64) PHP/8.5.1 configured -- resuming normal operations
+[Fri Jan 09 18:38:55.873660 2026] [mpm_winnt:notice] [pid 3980:tid 404] AH00456: Server built: Dec  6 2025 07:20:52
+[Fri Jan 09 18:38:55.873660 2026] [core:notice] [pid 3980:tid 404] AH00094: Command line: 'C:\\Apache24\\bin\\httpd.exe -d C:/Apache24'
+[Fri Jan 09 18:38:55.873660 2026] [mpm_winnt:notice] [pid 3980:tid 404] AH00418: Parent: Created child process 6200
+[Fri Jan 09 18:38:56.136763 2026] [mpm_winnt:notice] [pid 6200:tid 468] AH00354: Child: Starting 64 worker threads.
+[Fri Jan 09 20:25:02.154878 2026] [mpm_winnt:notice] [pid 3980:tid 404] AH00422: Parent: Received shutdown signal -- Shutting down the server.
+[Fri Jan 09 20:25:04.179821 2026] [mpm_winnt:notice] [pid 6200:tid 468] AH00364: Child: All worker threads have exited.
+[Fri Jan 09 20:25:04.251820 2026] [mpm_winnt:notice] [pid 3980:tid 404] AH00430: Parent: Child process 6200 exited successfully.
+[Fri Jan 09 20:25:06.908499 2026] [mpm_winnt:notice] [pid 20956:tid 408] AH00455: Apache/2.4.66 (Win64) PHP/8.5.1 configured -- resuming normal operations
+[Fri Jan 09 20:25:06.909500 2026] [mpm_winnt:notice] [pid 20956:tid 408] AH00456: Server built: Dec  6 2025 07:20:52
+[Fri Jan 09 20:25:06.909500 2026] [core:notice] [pid 20956:tid 408] AH00094: Command line: 'C:\\Apache24\\bin\\httpd.exe -d C:/Apache24'
+[Fri Jan 09 20:25:06.911501 2026] [mpm_winnt:notice] [pid 20956:tid 408] AH00418: Parent: Created child process 8036
+[Fri Jan 09 20:25:07.250824 2026] [mpm_winnt:notice] [pid 8036:tid 420] AH00354: Child: Starting 64 worker threads.
+[Fri Jan 09 20:31:31.584197 2026] [mpm_winnt:notice] [pid 20956:tid 408] AH00422: Parent: Received shutdown signal -- Shutting down the server.
+[Fri Jan 09 20:31:33.631217 2026] [mpm_winnt:notice] [pid 8036:tid 420] AH00364: Child: All worker threads have exited.
+[Fri Jan 09 20:31:33.647108 2026] [mpm_winnt:notice] [pid 20956:tid 408] AH00430: Parent: Child process 8036 exited successfully.
+[Fri Jan 09 20:31:50.064309 2026] [mpm_winnt:notice] [pid 3876:tid 404] AH00455: Apache/2.4.66 (Win64) PHP/8.5.1 configured -- resuming normal operations
+[Fri Jan 09 20:31:50.070817 2026] [mpm_winnt:notice] [pid 3876:tid 404] AH00456: Server built: Dec  6 2025 07:20:52
+[Fri Jan 09 20:31:50.070817 2026] [core:notice] [pid 3876:tid 404] AH00094: Command line: 'C:\\Apache24\\bin\\httpd.exe -d C:/Apache24'
+[Fri Jan 09 20:31:50.070817 2026] [mpm_winnt:notice] [pid 3876:tid 404] AH00418: Parent: Created child process 5340
+[Fri Jan 09 20:31:50.418362 2026] [mpm_winnt:notice] [pid 5340:tid 452] AH00354: Child: Starting 64 worker threads.
+[Fri Jan 09 23:15:31.329045 2026] [mpm_winnt:notice] [pid 3876:tid 404] AH00422: Parent: Received shutdown signal -- Shutting down the server.
+[Fri Jan 09 23:15:33.370179 2026] [mpm_winnt:notice] [pid 5340:tid 452] AH00364: Child: All worker threads have exited.
+[Fri Jan 09 23:15:33.416770 2026] [mpm_winnt:notice] [pid 3876:tid 404] AH00430: Parent: Child process 5340 exited successfully.
+[Fri Jan 09 23:15:50.263284 2026] [mpm_winnt:notice] [pid 3784:tid 144] AH00455: Apache/2.4.66 (Win64) PHP/8.5.1 configured -- resuming normal operations
+[Fri Jan 09 23:15:50.263284 2026] [mpm_winnt:notice] [pid 3784:tid 144] AH00456: Server built: Dec  6 2025 07:20:52
+[Fri Jan 09 23:15:50.263284 2026] [core:notice] [pid 3784:tid 144] AH00094: Command line: 'C:\\Apache24\\bin\\httpd.exe -d C:/Apache24'
+[Fri Jan 09 23:15:50.263284 2026] [mpm_winnt:notice] [pid 3784:tid 144] AH00418: Parent: Created child process 5904
+[Fri Jan 09 23:15:50.510688 2026] [mpm_winnt:notice] [pid 5904:tid 460] AH00354: Child: Starting 64 worker threads.
+[Mon Jan 12 15:19:38.836324 2026] [mpm_winnt:notice] [pid 3784:tid 144] AH00422: Parent: Received shutdown signal -- Shutting down the server.
+[Mon Jan 12 15:19:40.860798 2026] [mpm_winnt:notice] [pid 5904:tid 460] AH00364: Child: All worker threads have exited.
+[Mon Jan 12 15:19:40.939728 2026] [mpm_winnt:notice] [pid 3784:tid 144] AH00430: Parent: Child process 5904 exited successfully.
+[Mon Jan 12 15:19:44.379489 2026] [mpm_winnt:notice] [pid 19844:tid 412] AH00455: Apache/2.4.66 (Win64) PHP/8.5.1 configured -- resuming normal operations
+[Mon Jan 12 15:19:44.379489 2026] [mpm_winnt:notice] [pid 19844:tid 412] AH00456: Server built: Dec  6 2025 07:20:52
+[Mon Jan 12 15:19:44.379489 2026] [core:notice] [pid 19844:tid 412] AH00094: Command line: 'C:\\Apache24\\bin\\httpd.exe -d C:/Apache24'
+[Mon Jan 12 15:19:44.382490 2026] [mpm_winnt:notice] [pid 19844:tid 412] AH00418: Parent: Created child process 26372
+[Mon Jan 12 15:19:44.596686 2026] [mpm_winnt:notice] [pid 26372:tid 452] AH00354: Child: Starting 64 worker threads.
