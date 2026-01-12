@@ -77,6 +77,12 @@ if ($method === 'POST' && preg_match('#^/books/(\d+)/restore$#', $uri, $m)) {
     exit;
 }
 
+if ($method === 'GET' && preg_match('#^/users/(\d+)/books$#', $uri, $m)) {
+    $_GET['user_id'] = (int)$m[1];
+    require __DIR__ . '/../src/Book/ListOtherUserBooks.php';
+    exit;
+}
+
 // Если маршрут не найден
 http_response_code(404);
 echo json_encode([

@@ -101,5 +101,15 @@ final class BookService
 
         return $stmt->rowCount() > 0;
     }
+    public function getBooksOfUser(int $ownerId): array
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT id, title FROM books
+            WHERE user_id = :uid AND deleted_at IS NULL'
+        );
+
+        $stmt->execute(['uid' => $ownerId]);
+        return $stmt->fetchAll();
+    }   
 }
 ?>
