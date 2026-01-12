@@ -3,26 +3,18 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 
-// Composer autoload должен быть первой строкой после declare
 require_once __DIR__ . '/../vendor/autoload.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-// Убираем возможный слеш в конце
 $uri = rtrim($uri, '/');
 
-// Проверка корня
 if ($uri === '' || $uri === '/public') {
     echo json_encode(['status' => 'ok']);
     exit;
 }
 
-/**
- * РОУТИНГ
- * POST /auth/register -> регистрация
- * POST /auth/login    -> логин
- */
 if ($method === 'POST' && $uri === '/auth/register') {
     require __DIR__ . '/../src/Auth/Register.php';
     exit;
@@ -83,7 +75,16 @@ if ($method === 'GET' && preg_match('#^/users/(\d+)/books$#', $uri, $m)) {
     exit;
 }
 
-// Если маршрут не найден
+if ($method === 'GET' && $uri === '/books/search') {
+    require __DIR__ . '/../src/Book/SearchBooks.php';
+    exit;
+}
+
+if ($method === 'POST' && $uri === '/books/save-external') {
+    require __DIR__ . '/../src/Book/SaveExternalBook.php';
+    exit;
+}
+
 http_response_code(404);
 echo json_encode([
     'error' => 'Route not found',

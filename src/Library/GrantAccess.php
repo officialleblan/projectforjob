@@ -16,7 +16,6 @@ if (!$guestId) {
 
 $pdo = Connection::get();
 
-// Проверка существования пользователя
 $stmt = $pdo->prepare('SELECT id FROM users WHERE id = :id');
 $stmt->execute(['id' => $guestId]);
 
@@ -26,7 +25,6 @@ if (!$stmt->fetch()) {
     return;
 }
 
-// Запись доступа
 $stmt = $pdo->prepare(
     'INSERT IGNORE INTO library_access (owner_id, guest_id)
      VALUES (:owner, :guest)'

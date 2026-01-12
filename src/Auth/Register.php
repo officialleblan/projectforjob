@@ -15,7 +15,6 @@ if (!$login || !$password) {
 
 $pdo = Connection::get();
 
-// Проверка на существование логина
 $stmt = $pdo->prepare('SELECT id FROM users WHERE login = :login');
 $stmt->execute(['login' => $login]);
 
@@ -27,7 +26,6 @@ if ($stmt->fetch()) {
 
 $passwordHash = password_hash($password, PASSWORD_BCRYPT);
 
-// Создание пользователя
 $stmt = $pdo->prepare(
     'INSERT INTO users (login, password_hash) VALUES (:login, :password)'
 );

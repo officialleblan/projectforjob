@@ -10,7 +10,6 @@ use Src\Controllers\AuthController;
 
 class AuthController {
 
-    // Регистрация
     public function register() {
         $data = json_decode(file_get_contents("php://input"), true);
 
@@ -45,7 +44,6 @@ class AuthController {
         echo json_encode(["token" => JWT::encode($id)]);
     }
 
-    // Логин
     public function login() {
         $data = json_decode(file_get_contents("php://input"), true);
 
