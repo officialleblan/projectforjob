@@ -123,3 +123,7 @@
 127.0.0.1 - - [12/Jan/2026:17:44:23 +0500] "POST /books/1/restore HTTP/1.1" 200 27
 127.0.0.1 - - [12/Jan/2026:17:44:28 +0500] "GET /books HTTP/1.1" 200 67
 127.0.0.1 - - [12/Jan/2026:17:48:17 +0500] "GET /users/2/books HTTP/1.1" 403 25
+127.0.0.1 - - [12/Jan/2026:17:54:55 +0500] "GET /books/search?q=clean%20code HTTP/1.1" 200 18837
+127.0.0.1 - - [12/Jan/2026:17:55:37 +0500] "GET /books/save-external HTTP/1.1" 404 58
+127.0.0.1 - - [12/Jan/2026:17:55:40 +0500] "GET /books/save-external HTTP/1.1" 404 58
+127.0.0.1 - - [12/Jan/2026:17:55:56 +0500] "POST /books/save-external HTTP/1.1" 200 33
