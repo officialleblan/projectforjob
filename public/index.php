@@ -43,6 +43,40 @@ if ($method === 'POST' && $uri === '/library/access') {
     exit;
 }
 
+if ($method === 'GET' && $uri === '/books') {
+    require __DIR__ . '/../src/Book/ListBooks.php';
+    exit;
+}
+
+if ($method === 'POST' && $uri === '/books') {
+    require __DIR__ . '/../src/Book/CreateBook.php';
+    exit;
+}
+
+if ($method === 'GET' && preg_match('#^/books/(\d+)$#', $uri, $m)) {
+    $_GET['id'] = (int)$m[1];
+    require __DIR__ . '/../src/Book/OpenBook.php';
+    exit;
+}
+
+if ($method === 'PUT' && preg_match('#^/books/(\d+)$#', $uri, $m)) {
+    $_GET['id'] = (int)$m[1];
+    require __DIR__ . '/../src/Book/UpdateBook.php';
+    exit;
+}
+
+if ($method === 'DELETE' && preg_match('#^/books/(\d+)$#', $uri, $m)) {
+    $_GET['id'] = (int)$m[1];
+    require __DIR__ . '/../src/Book/DeleteBook.php';
+    exit;
+}
+
+if ($method === 'POST' && preg_match('#^/books/(\d+)/restore$#', $uri, $m)) {
+    $_GET['id'] = (int)$m[1];
+    require __DIR__ . '/../src/Book/RestoreBook.php';
+    exit;
+}
+
 // Если маршрут не найден
 http_response_code(404);
 echo json_encode([
