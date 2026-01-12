@@ -1,8 +1,10 @@
 <?php
-
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
+
+// Composer autoload должен быть первой строкой после declare
+require_once __DIR__ . '/../vendor/autoload.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -10,19 +12,38 @@ $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 // Убираем возможный слеш в конце
 $uri = rtrim($uri, '/');
 
-if ($uri === '') {
+// Проверка корня
+if ($uri === '' || $uri === '/public') {
     echo json_encode(['status' => 'ok']);
     exit;
 }
 
 /**
  * РОУТИНГ
+ * POST /auth/register -> регистрация
+ * POST /auth/login    -> логин
  */
 if ($method === 'POST' && $uri === '/auth/register') {
     require __DIR__ . '/../src/Auth/Register.php';
     exit;
 }
 
+if ($method === 'POST' && $uri === '/auth/login') {
+    require __DIR__ . '/../src/Auth/Login.php';
+    exit;
+}
+
+if ($method === 'GET' && $uri === '/users') {
+    require __DIR__ . '/../src/User/ListUsers.php';
+    exit;
+}
+
+if ($method === 'POST' && $uri === '/library/access') {
+    require __DIR__ . '/../src/Library/GrantAccess.php';
+    exit;
+}
+
+// Если маршрут не найден
 http_response_code(404);
 echo json_encode([
     'error' => 'Route not found',

@@ -2,7 +2,7 @@
     "name": "library/books-api",
     "autoload": {
         "psr-4": {
-            "Library\\BooksApi\\": "src/"
+            "App\\": "src/"
         }
     },
     "authors": [
